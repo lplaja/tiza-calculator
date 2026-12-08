@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>tiza calculator</title>
+<meta name="description" content="A line-by-line calculator for quick physics and maths: variables, functions, SI constants, complex numbers, and Greek letters typed with a backslash.">
+<meta name="theme-color" content="#f5f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111413" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="tiza">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scroller">
+    <header class="head">
+      <h1 id="title"><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24453a"/><path d="M92 290 L136 266 L196 396 L268 140 L420 140" fill="none" stroke="#f4f1e8" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg><span>tiza calculator</span></h1>
+      <div class="actions">
+        <button type="button" class="act" id="btn-clear" data-t="clear">Clear</button>
+        <button type="button" class="act" id="btn-quit" data-t="quit" hidden>Quit</button>
+        <button type="button" class="info" id="btn-info" data-t-label="info" aria-label="About" title="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/><path d="M12 11v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="subhead">
+      <button type="button" class="help-toggle" id="help-toggle" aria-expanded="false" aria-controls="help" data-t="helpTitle">Help and options</button>
+      <div class="quick" id="quick">
+        <span class="grp" data-t-title="textSize" title="Text size">
+          <button type="button" class="chip q" data-size="-1" aria-label="Smaller text">A−</button>
+          <button type="button" class="chip q" data-size="1" aria-label="Larger text">A+</button>
+        </span>
+        <span class="grp" data-t-title="digits" title="Significant digits">
+          <button type="button" class="chip q" data-prec="-1" aria-label="Fewer digits">−</button>
+          <b><span id="prec-val">8</span> <small data-t="digitsShort">digits</small></b>
+          <button type="button" class="chip q" data-prec="1" aria-label="More digits">+</button>
+        </span>
+      </div>
+    </div>
+    <div class="help" id="help" hidden>
+      <div id="help-text"></div>
+      <div class="opt"><span data-t="language">Language</span>
+        <button type="button" class="chip" data-lang="en">English</button>
+        <button type="button" class="chip" data-lang="es">Español</button>
+      </div>
+      <div class="opt"><button type="button" class="act" id="btn-example" data-t="exampleBtn">Open example sheet</button>
+        <span class="note" data-t="exampleNote">Adds a new sheet with examples; your sheets are not touched.</span>
+      </div>
+      <div class="opt"><button type="button" class="act" id="btn-forget" data-t="forget">Reset suggestions</button>
+        <span class="note" data-t="forgetNote">The symbol bar learns what you type most often; this resets it.</span>
+      </div>
+      <div class="opt" id="login-opt" hidden>
+        <label class="check"><input type="checkbox" id="chk-login"> <span data-t="login">Open at login</span></label>
+      </div>
+    </div>
+    <div id="rows"></div>
+    <div id="fill"></div>
+  </div>
+  <div id="diag"></div>
+  <div class="bar" id="bar" hidden role="toolbar"></div>
+</div>
+
+<dialog id="about" class="about-box">
+  <svg class="about-logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#24453a"/><path d="M92 290 L136 266 L196 396 L268 140 L420 140" fill="none" stroke="#f4f1e8" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>tiza calculator</h2>
+  <p class="about-ver"><span data-t="version">Version</span> <span id="about-ver">1.0.0</span></p>
+  <p>vibe coded by lplaja using Claude<br><span data-t="license">MIT License</span></p>
+  <a class="coffee" href="https://buymeacoffee.com/lplaja" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M7 3v3M10 3v3M13 3v3"/></svg>Buy me a coffee</a>
+  <p><a href="https://github.com/lplaja/tiza-calculator" target="_blank" rel="noopener">github.com/lplaja/tiza-calculator</a></p>
+  <button type="button" class="act" id="about-close" data-t="close">Close</button>
+</dialog>
+
+<script src="math.min.js"></script>
+<script src="texts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
