@@ -143,7 +143,7 @@ function prep(src, scope) {
   return out;
 }
 
-function CalcError(text) { this.text = text; }
+function CalcError(text, name) { this.text = text; this.name = name; }   /* name: the unknown name, if that is the error */
 
 /* No units: every name must be a variable, a constant or a function */
 function checkNames(prepared, scope, params) {
@@ -152,7 +152,7 @@ function checkNames(prepared, scope, params) {
     if (tk[i].t !== 'id') continue;
     v = tk[i].v;
     if (scope.has(v) || params.indexOf(v) >= 0 || own(WORDS, v) || isMathFunc(v)) continue;
-    throw new CalcError(tf('unknown', v));
+    throw new CalcError(tf('unknown', v), v);
   }
 }
 
@@ -223,6 +223,8 @@ function evaluateSheet(lines) {
       if (kind === 'v') { if (vars.indexOf(target) >= 0) vars.splice(vars.indexOf(target), 1); vars.push(target); }
     } catch (e) {
       r = { kind: 'error', text: errorText(e) };
+      m = e instanceof CalcError ? e.name : (/Undefined symbol (.+)/.exec(String((e && e.message) || e)) || [])[1];
+      if (m) r.unknown = m;
     }
     res.push(r);
   }
@@ -322,12 +324,22 @@ function trimmedLines() {
 }
 
 var S = { scope: new Map(), vars: [], funcs: [] };
+/* The name being typed at the end of the line is not marked unknown yet: "la" on the way to "lambda".
+   The error shows when the line is left or something is typed after the name. */
+function stillTyping(inp, r) {
+  if (!r.unknown || inp !== document.activeElement) return false;
+  var pos = inp.selectionStart == null ? inp.value.length : inp.selectionStart;
+  if (inp.value.slice(pos).trim()) return false;
+  var m = /[\p{L}_][\p{L}\d_]*$/u.exec(inp.value.slice(0, pos));
+  return !!m && m[0] === r.unknown;
+}
 function recompute() {
   var rows = rowEls();
   var ev = evaluateSheet(rows.map(function (r) { return inputOf(r).value; }));
   S = ev;
   rows.forEach(function (row, i) {
     var r = ev.results[i], out = resOf(row);
+    if (stillTyping(inputOf(row), r)) r = { kind: 'empty', text: '' };
     if (out.textContent !== r.text) out.textContent = r.text;
     out._full = r.full || r.text;
     row.classList.toggle('is-comment', r.kind === 'comment');
@@ -517,6 +529,7 @@ document.addEventListener('focusin', function (ev) {
 document.addEventListener('focusout', function (ev) {
   if (!isExpr(ev.target)) return;
   lineDone(ev.target);
+  setTimeout(recompute, 0);                                 /* shows an unknown name hidden while typing */
   setTimeout(function () {
     if (!ev.target.isConnected && !$rows.children.length) return;
     normalizeTail();
