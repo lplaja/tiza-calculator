@@ -1311,6 +1311,12 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(autosizeAl
 /* Offline support when served over http(s) (GitHub Pages); not used inside the Mac app */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  /* A new version has just been installed: reload once to show it (not on the very first visit) */
+  var hadWorker = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadWorker || reloaded) return;
+    reloaded = true; saveNow(); saveLearnNow(); location.reload();
+  });
 }
 
 /* For the automated tests */
