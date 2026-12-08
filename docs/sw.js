@@ -1,7 +1,7 @@
 /* tiza calculator: offline cache.
    The cache name follows the VERSION file: mac/build.sh writes it here (do not edit by hand).
    Even without a new version, the cache is refreshed in the background on every visit. */
-var VERSION = 'tiza-1.0.0';
+var VERSION = 'tiza-1.0.1';
 var FILES = ['./', 'index.html', 'style.css', 'texts.js', 'app.js', 'math.min.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (ev) {
