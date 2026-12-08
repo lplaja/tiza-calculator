@@ -47,6 +47,7 @@ window.TIZA_TEXTS = {
     clear: 'Clear', sure: 'Sure?', undo: 'Undo', quit: 'Quit',
     helpTitle: 'Help and options', language: 'Language', textSize: 'Text size', digits: 'Significant digits', digitsShort: 'digits',
     exampleBtn: 'Open example sheet', exampleNote: 'Adds a new sheet with examples; your sheets are not touched.', exampleName: 'Example',
+    copySheet: 'Copy sheet as text', clearSheet: 'Clear sheet',
     forget: 'Reset suggestions', forgetNote: 'The symbol bar learns what you type most often; this resets it.',
     login: 'Open at login', info: 'About tiza calculator', version: 'Version', license: 'MIT License', close: 'Close',
     sheet: 'Sheet', addSheet: '+ sheet', sheets: 'Sheets', sheetName: 'Sheet name', delSheet: 'Delete sheet', delQ: 'Delete?',
@@ -63,7 +64,7 @@ window.TIZA_TEXTS = {
       'A space means product: <code>h f</code>. Comments start with <code>#</code>. Decimal point, with <code>,</code> or <code>;</code> between arguments: <code>max(1.5, 2)</code>.</p>' +
       '<p><code>ans</code> is the previous result. Constants (table below) and built-in functions cannot be redefined.</p>' +
       '<p>Greek letters and symbols: type <code>\\</code> and pick (<code>\\la</code> gives λ, <code>\\hbar</code> gives ħ).</p>' +
-      '<p>Tap a result to insert it in the active line (with full precision); press and hold to copy it. Pasting several lines creates several rows. ' +
+      '<p>Tap a result to insert it in the active line (with full precision); press and hold to copy it. The buttons at the top copy the sheet as text, clear it and show information. Copying puts the whole sheet on the clipboard; pasting several lines creates several rows, so you can move a sheet to another device. ' +
       'At the end of the bar: insert a line above, and move the active line up or down. Tap the active sheet to rename it; × deletes a sheet (tap twice; Undo on the Clear button brings it back). Drag a sheet to reorder (on touch screens, press and hold first).</p>' +
       '<p>Everything stays on this device (browser storage). On iPhone, use Share › Add to Home Screen to install it as an app that works offline.</p>',
     constTitle: 'Constants (SI, CODATA 2022)',
@@ -84,6 +85,7 @@ window.TIZA_TEXTS = {
     clear: 'Borrar', sure: '¿Seguro?', undo: 'Deshacer', quit: 'Salir',
     helpTitle: 'Ayuda y opciones', language: 'Idioma', textSize: 'Tamaño del texto', digits: 'Cifras significativas', digitsShort: 'cifras',
     exampleBtn: 'Abrir hoja de ejemplo', exampleNote: 'Añade una hoja nueva con ejemplos; tus hojas no se tocan.', exampleName: 'Ejemplo',
+    copySheet: 'Copiar la hoja como texto', clearSheet: 'Borrar la hoja',
     forget: 'Reiniciar sugerencias', forgetNote: 'La barra de símbolos aprende lo que más escribes; esto la reinicia.',
     login: 'Abrir al iniciar sesión', info: 'Acerca de tiza calculator', version: 'Versión', license: 'Licencia MIT', close: 'Cerrar',
     sheet: 'Hoja', addSheet: '+ hoja', sheets: 'Hojas', sheetName: 'Nombre de la hoja', delSheet: 'Eliminar hoja', delQ: '¿Eliminar?',
@@ -100,7 +102,7 @@ window.TIZA_TEXTS = {
       'Producto con un espacio: <code>h f</code>. Comentarios con <code>#</code>. Punto decimal y <code>,</code> o <code>;</code> entre argumentos: <code>max(1.5, 2)</code>.</p>' +
       '<p><code>ans</code> es el resultado anterior. No se pueden redefinir las constantes (tabla de abajo) ni las funciones.</p>' +
       '<p>Letras griegas y símbolos: escribe <code>\\</code> y elige (<code>\\la</code> da λ, <code>\\hbar</code> da ħ).</p>' +
-      '<p>Toca un resultado para insertarlo en la línea activa (con precisión completa); mantenlo pulsado para copiarlo. Al pegar varias líneas se crean varias filas. ' +
+      '<p>Toca un resultado para insertarlo en la línea activa (con precisión completa); mantenlo pulsado para copiarlo. Los botones de arriba copian la hoja como texto, la borran y muestran información. Al copiar, la hoja entera va al portapapeles; al pegar varias líneas se crean varias filas, así puedes pasar una hoja a otro dispositivo. ' +
       'Al final de la barra: insertar una línea encima y subir o bajar la línea activa. Toca la hoja activa para cambiarle el nombre; × elimina una hoja (hay que pulsar dos veces; Deshacer, en el botón Borrar, la recupera). Arrastra una hoja para cambiarla de sitio (en pantallas táctiles, mantenla pulsada antes).</p>' +
       '<p>Todo se guarda en este dispositivo (almacenamiento del navegador). En el iPhone, usa Compartir › Añadir a pantalla de inicio para instalarla como app que funciona sin conexión.</p>',
     constTitle: 'Constantes (SI, CODATA 2022)',

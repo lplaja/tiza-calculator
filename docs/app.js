@@ -999,12 +999,13 @@ function twoTap(btn, action) {
 /* Clear button: idle -> "Sure?" (3 s) -> cleared, and "Undo" for 6 s.
    Deleting a sheet also offers "Undo" here. clearSet('undo', fn) keeps fn to undo. */
 var $clear = document.getElementById('btn-clear');
-var clearState = 'idle', clearTimer = null, undoFn = null;
+var clearIcon = $clear.innerHTML, clearState = 'idle', clearTimer = null, undoFn = null;
 function clearSet(state, fn) {
   clearState = state;
   clearTimeout(clearTimer);
   undoFn = state === 'undo' ? fn : null;
-  $clear.textContent = state === 'armed' ? t('sure') : state === 'undo' ? t('undo') : t('clear');
+  if (state === 'idle') $clear.innerHTML = clearIcon; else $clear.textContent = state === 'armed' ? t('sure') : t('undo');
+  $clear.classList.toggle('pill', state !== 'idle');
   $clear.classList.toggle('armed', state === 'armed');
   if (state === 'armed') clearTimer = setTimeout(function () { clearSet('idle'); }, 3000);
   if (state === 'undo') clearTimer = setTimeout(function () { clearSet('idle'); }, 6000);
@@ -1053,6 +1054,23 @@ document.getElementById('btn-example').addEventListener('click', function () {
   document.getElementById('help').hidden = true;
   document.getElementById('help-toggle').setAttribute('aria-expanded', 'false');
   addSheet(freeName(t('exampleName')), t('example').slice());
+});
+
+/* Copy sheet: the lines as text (expressions and comments, not the results), to paste in another sheet or device.
+   execCommand works inside the Mac app too, where navigator.clipboard may not. */
+document.getElementById('btn-copy').addEventListener('click', function () {
+  var btn = this, text = trimmedLines().join('\n'), ok = false;
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+  if (!btn._icon) btn._icon = btn.innerHTML;
+  clearTimeout(btn._t);
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  btn.classList.add('done');
+  btn._t = setTimeout(function () { btn.innerHTML = btn._icon; btn.classList.remove('done'); }, 1500);
 });
 
 twoTap(document.getElementById('btn-forget'), function () {
@@ -1217,7 +1235,7 @@ function applyTexts() {
     if (el.classList.contains('armed')) return;
     el.textContent = t(el.getAttribute('data-t'));
   });
-  if (clearState === 'idle') $clear.textContent = t('clear');
+  if (clearState !== 'idle') clearSet(clearState, undoFn);
   document.getElementById('prec-val').textContent = set.prec;
   document.getElementById('help-text').innerHTML = t('help') + constTable();
   Array.prototype.forEach.call(document.querySelectorAll('[data-t-title]'), function (el) { el.title = t(el.getAttribute('data-t-title')); });
