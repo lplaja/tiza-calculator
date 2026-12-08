@@ -2,7 +2,13 @@
 
 A line-by-line calculator for quick physics and maths, like doing sums on a blackboard (*tiza* is Spanish for chalk).
 
-Write one expression per line. Every line is evaluated and later lines can use earlier results.
+Write one expression per line. Every line is evaluated and later lines can use earlier results. As you type, a bar above the keyboard suggests the next symbol, variable or function, and it learns from what you use most.
+
+<p align="center">
+  <img src="screenshots/iphone.png" height="420" alt="tiza calculator on iPhone, with the predictive bar suggesting λ">
+  &nbsp;&nbsp;
+  <img src="screenshots/mac.png" height="420" alt="tiza calculator in the Mac menu bar">
+</p>
 
 ```
 λ = 800e-9
@@ -17,13 +23,13 @@ g(3)                      10
 
 ## Features
 
+- A predictive bar above the keyboard: it suggests what you are likely to type next (your variables, functions, constants, operators) and learns from your use.
 - Variables, your own functions (`g(x) = ...`) and `ans` for the previous result.
 - SI constants (CODATA 2022): `c`, `h`, `ħ` (`hbar`), `qe` (elementary charge), `kB`, `NA`, `me`, `mp`, `ε0` (`eps0`), `μ0` (`mu0`), `a0`, `αf` (`alpha_f`), `Gg`.
 - Maths: `π` (`pi`), `e` (Euler's number), complex numbers with `i`, and `deg` (π/180) for degrees: `sin(30 deg)`.
 - `eV` (1.602176634e-19 J) for energies: `E = h f / eV` gives electronvolts.
 - A space means product: `h f`.
 - Greek letters and symbols: type `\` and pick (`\la` gives λ, `\hbar` gives ħ).
-- A bar above the keyboard that suggests what you are likely to type next and learns from your use.
 - Several sheets: rename, delete, and drag to reorder.
 - English and Spanish interface; adjustable text size (⌘+ and ⌘− in the Mac app) and number of significant digits (3 to 15).
 - No account, no tracking. Your sheets stay on your device.
