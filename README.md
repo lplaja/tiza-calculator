@@ -21,6 +21,8 @@ g(3)                      10
 
 **Use it now:** https://lplaja.github.io/tiza-calculator/
 
+It works in any browser, and you can install it as an app on iPhone, iPad and Android. There is also a Mac menu bar app.
+
 ## Features
 
 - A predictive bar above the keyboard: it suggests what you are likely to type next (your variables, functions, constants, operators) and learns from your use.
@@ -50,6 +52,22 @@ Good to know:
 - Your sheets are stored only on that device, inside the installed app. They are not shared with Safari, with other devices or with the Mac app.
 - Use the Home Screen icon rather than a Safari tab. Safari may clear the data of websites you have not visited for a while; installed apps keep it.
 - Deleting the icon from the Home Screen may delete your sheets too.
+- Updates arrive by themselves: when there is a new version, it is downloaded in the background and used the next time you open the app.
+
+## Android
+
+Same idea as on the iPhone: tiza calculator is a web page that you install as an app, without Google Play.
+
+1. Open **https://lplaja.github.io/tiza-calculator/** in **Chrome**.
+2. Tap the **⋮** menu (top right).
+3. Tap **Install app** (or **Add to Home screen**, depending on your version of Chrome).
+4. Confirm. The green √ icon appears on your home screen.
+
+Good to know:
+
+- Android may show a message saying that the author is unknown. This is expected: the app is a web page, not an app published in Google Play.
+- Your sheets are stored only on that device, inside the installed app. They are not shared with other devices or with the Mac app.
+- Use the home screen icon rather than a browser tab.
 - Updates arrive by themselves: when there is a new version, it is downloaded in the background and used the next time you open the app.
 
 ## Mac (menu bar)
